@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+# Installed via `make install-hooks` (sets core.hooksPath to this directory).
+# Git runs hooks from the repo root, so each side cd's into its own directory.
+set -eu
+
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+# Backend: gofmt the staged Go files, then vet the module.
+if printf '%s\n' "$staged" | grep -qE '^backend/.*\.go$|^backend/go\.(mod|sum)$'; then
+  go_files="$(printf '%s\n' "$staged" | grep -E '^backend/.*\.go$' || true)"
+  if [ -n "$go_files" ]; then
+    fmt_out="$(printf '%s\n' "$go_files" | xargs gofmt -l)"
+    if [ -n "$fmt_out" ]; then
+      echo "gofmt found issues in:"
+      echo "$fmt_out"
+      echo "Run: gofmt -w <file>"
+      exit 1
+    fi
+  fi
+  (cd backend && go vet ./...)
+fi
+
+# Frontend: ESLint on the staged files, through lint-staged.
+if printf '%s\n' "$staged" | grep -q '^frontend/'; then
+  if [ -d frontend/node_modules ]; then
+    (cd frontend && npx --no-install lint-staged)
+  else
+    echo "frontend/node_modules not found, skipping lint-staged (run: npm install in frontend/)"
+  fi
+fi
