@@ -31,8 +31,20 @@ dev-session:
 		tmux set-option -t $(SESSION) remain-on-exit on && \
 		tmux select-pane -L -t $(SESSION):dev; }
 
+# Sends Ctrl-C to every pane and waits (up to 10s) for the servers to exit
+# before closing the session. kill-session alone leaves the servers running
+# and still holding their ports.
 dev-stop:
-	@tmux kill-session -t $(SESSION) 2>/dev/null && echo "Stopped tmux session '$(SESSION)'" || echo "No tmux session '$(SESSION)' running"
+	@if tmux has-session -t $(SESSION) 2>/dev/null; then \
+		for p in $$(tmux list-panes -s -t $(SESSION) -F '#{pane_id}'); do tmux send-keys -t $$p C-c 2>/dev/null || true; done; \
+		for i in 1 2 3 4 5 6 7 8 9 10; do \
+			tmux list-panes -s -t $(SESSION) -F '#{pane_dead}' | grep -qx 0 || break; sleep 1; \
+		done; \
+		tmux kill-session -t $(SESSION); \
+		echo "Stopped tmux session '$(SESSION)'"; \
+	else \
+		echo "No tmux session '$(SESSION)' running"; \
+	fi
 
 db-up:
 	@$(MAKE) -C backend --no-print-directory db-up
