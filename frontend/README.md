@@ -43,7 +43,7 @@ The application will be available at [http://localhost:3000](http://localhost:30
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint (fails on any warning, not just errors)
 
-`npm install` also sets up a pre-commit hook (via Husky) that runs ESLint on staged files — no separate setup step needed.
+Run `make install-hooks` from the repo root once to enable the pre-commit hook. It runs ESLint on staged files in `frontend/`, and needs `npm install` to have been run here first.
 
 ## Tech Stack
 

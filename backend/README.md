@@ -84,11 +84,7 @@ The API server will start on `http://localhost:8080`.
 
 ### 6. Install Git Hooks (one-time)
 
-```bash
-make install-hooks
-```
-
-Runs `gofmt` + `go vet` before each commit.
+Run `make install-hooks` from the repo root, not from `backend/`. Before each commit that touches `backend/`, it runs `gofmt` on the staged Go files and `go vet`.
 
 ## Available Make Commands
 
@@ -100,7 +96,6 @@ Runs `gofmt` + `go vet` before each commit.
 - `make migrate-down` - Rollback database migrations
 - `make seed` - Seed the database with initial data
 - `make migration <name>` - Create a new migration file
-- `make install-hooks` - Install git hooks (gofmt + go vet before each commit)
 - `make spec` - Regenerate the v2 OpenAPI contract (`docs/openapi.json`)
 - `make spec-check` - Verify the committed contract matches the code
 

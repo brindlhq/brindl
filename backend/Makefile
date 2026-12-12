@@ -39,7 +39,7 @@ run: build
 migration:
 	@migrate create -ext sql -dir cmd/migrate/migrations $(filter-out $@,$(MAKECMDGOALS))
 
-.PHONY: build test run migration seed migrate-up migrate-down vapid-keys spec spec-check install-hooks db-up db-down db-psql
+.PHONY: build test run migration seed migrate-up migrate-down vapid-keys spec spec-check db-up db-down db-psql
 
 PSQL = PGPASSWORD=$$DB_PASSWORD psql -h $$DB_HOST -p $$DB_PORT -U $$DB_USER -d $$DB_NAME
 
@@ -93,8 +93,3 @@ spec-check: spec
 		git --no-pager diff -- docs/openapi.json | head -40; \
 		exit 1; \
 	fi
-
-install-hooks:
-	@git config core.hooksPath .githooks
-	@chmod +x .githooks/*
-	@echo "Git hooks installed (gofmt + go vet will run before each commit)"
