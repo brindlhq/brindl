@@ -1,22 +1,22 @@
-# Animal Family Web
+# Brindl Frontend
 
 A Next.js web application for managing animal families, enclosures, and tasks.
 
-**Backend Repository:** [animal-family-backend](https://github.com/whitallee/animal-family-backend)
+Part of the [Brindl monorepo](../README.md). The API lives in [`backend/`](../backend/README.md).
 
 > **Note:** This is currently in Pre-Alpha. If you'd like to collaborate, please reach out! Find my contact info on [whitcodes.dev/contact](https://whitcodes.dev/contact).
 
 ## Prerequisites
 
 - Node.js 22+ (see `.nvmrc`) and npm
-- Backend API running (see [Backend Repository](https://github.com/whitallee/animal-family-backend))
+- Backend API running (see [`backend/`](../backend/README.md), or run `make dev` from the repo root to start both)
 
 ## Running Locally
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/whitallee/animal-family-web.git
-cd animal-family-web
+git clone https://github.com/brindlhq/brindl.git
+cd brindl/frontend
 ```
 
 2. Install dependencies:
@@ -52,3 +52,7 @@ Run `make install-hooks` from the repo root once to enable the pre-commit hook. 
 - **Styling:** Tailwind CSS
 - **UI Components:** shadcn/ui
 - **State Management:** TanStack Query (React Query)
+
+## Deployment
+
+The web app deploys through Vercel's Git integration, with the project's Root Directory set to `frontend`. `Frontend CI` (lint and build) runs on changes under `frontend/`. See the [root README](../README.md#ci-and-deployment) for how the two sides are deployed.
