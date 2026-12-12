@@ -1,8 +1,8 @@
-# Animal Family Backend
+# Brindl Backend
 
 A Go backend API for managing animal care tasks, enclosures, and related data.
 
-**Frontend Repository:** [animal-family-web](https://github.com/whitallee/animal-family-web)
+Part of the [Brindl monorepo](../README.md). The web app lives in [`frontend/`](../frontend/README.md).
 
 > **Note:** This is currently in Pre-Alpha. If you'd like to collaborate, please reach out! Find my contact info on [whitcodes.dev/contact](https://whitcodes.dev/contact).
 
@@ -18,9 +18,11 @@ A Go backend API for managing animal care tasks, enclosures, and related data.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/whitallee/animal-family-backend.git
-cd animal-family-backend
+git clone https://github.com/brindlhq/brindl.git
+cd brindl/backend
 ```
+
+The commands below run from `backend/`. From the repo root, `make dev` starts the backend and frontend together, and `make db-up` and `make test` wrap the ones here.
 
 ### 2. Configure Environment Variables
 
@@ -84,11 +86,7 @@ The API server will start on `http://localhost:8080`.
 
 ### 6. Install Git Hooks (one-time)
 
-```bash
-make install-hooks
-```
-
-Runs `gofmt` + `go vet` before each commit.
+Run `make install-hooks` from the repo root, not from `backend/`. Before each commit that touches `backend/`, it runs `gofmt` on the staged Go files and `go vet`.
 
 ## Available Make Commands
 
@@ -100,7 +98,6 @@ Runs `gofmt` + `go vet` before each commit.
 - `make migrate-down` - Rollback database migrations
 - `make seed` - Seed the database with initial data
 - `make migration <name>` - Create a new migration file
-- `make install-hooks` - Install git hooks (gofmt + go vet before each commit)
 - `make spec` - Regenerate the v2 OpenAPI contract (`docs/openapi.json`)
 - `make spec-check` - Verify the committed contract matches the code
 
