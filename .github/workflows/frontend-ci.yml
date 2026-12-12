@@ -1,15 +1,27 @@
-name: CI
+name: Frontend CI
 
 on:
   push:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
   pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
 
+# The frontend deploys through Vercel's Git integration, so this workflow only
+# verifies that it lints and builds.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: frontend-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: frontend
 
 jobs:
   lint-build:
@@ -20,10 +32,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: frontend/.nvmrc
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
+      # HUSKY=0: the git hooks are for local commits, not CI.
       - run: npm ci
+        env:
+          HUSKY: 0
 
       - name: Lint
         run: npm run lint
