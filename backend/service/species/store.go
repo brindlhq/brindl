@@ -131,9 +131,11 @@ func (s *Store) DeleteSpeciesById(speciesId int) error {
 	if err != nil {
 		return err
 	}
+	// no-op once Commit succeeds; otherwise releases the connection
+	defer func() { _ = tx.Rollback() }()
 
-	// update animals species to "No Species"
-	_, err = tx.Exec(`UPDATE "animals" SET "speciesId" = 0 WHERE "speciesid" = $1`, speciesId)
+	// update animals species to "No Species" (speciesId 1, seeded first)
+	_, err = tx.Exec(`UPDATE "animals" SET "speciesId" = 1 WHERE "speciesId" = $1`, speciesId)
 	if err != nil {
 		return err
 	}
