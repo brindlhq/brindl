@@ -4,9 +4,9 @@ import (
 	"database/sql"
 	"log"
 
-	"github.com/whitallee/animal-family-backend/cmd/api"
-	"github.com/whitallee/animal-family-backend/config"
-	"github.com/whitallee/animal-family-backend/db"
+	"github.com/brindlhq/brindl/backend/cmd/api"
+	"github.com/brindlhq/brindl/backend/config"
+	"github.com/brindlhq/brindl/backend/db"
 )
 
 //	@title			Animal Family API

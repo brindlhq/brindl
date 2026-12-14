@@ -7,7 +7,7 @@ import (
 	"log"
 
 	webpush "github.com/SherClockHolmes/webpush-go"
-	"github.com/whitallee/animal-family-backend/types"
+	"github.com/brindlhq/brindl/backend/types"
 )
 
 type NotificationSender struct {

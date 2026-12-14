@@ -1,5 +1,5 @@
 .env
-bin/animal-family-backend
+bin/brindl-backend
 CLAUDE.md
 *.dump
 tmp/*

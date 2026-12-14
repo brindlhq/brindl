@@ -1,4 +1,4 @@
-module github.com/whitallee/animal-family-backend
+module github.com/brindlhq/brindl/backend
 
 go 1.26.6
 
