@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/whitallee/animal-family-backend/types"
+	"github.com/brindlhq/brindl/backend/types"
 )
 
 // PUT replaces the animal's details outright: what comes back is exactly what

@@ -4,11 +4,11 @@ import (
 	"log"
 	"os"
 
+	"github.com/brindlhq/brindl/backend/config"
+	"github.com/brindlhq/brindl/backend/db"
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/postgres"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
-	"github.com/whitallee/animal-family-backend/config"
-	"github.com/whitallee/animal-family-backend/db"
 )
 
 func main() {

@@ -5,11 +5,11 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/brindlhq/brindl/backend/service/auth"
+	"github.com/brindlhq/brindl/backend/types"
+	"github.com/brindlhq/brindl/backend/utils"
 	"github.com/go-playground/validator/v10"
 	"github.com/gorilla/mux"
-	"github.com/whitallee/animal-family-backend/service/auth"
-	"github.com/whitallee/animal-family-backend/types"
-	"github.com/whitallee/animal-family-backend/utils"
 )
 
 // RegisterV2Routes mounts the v2 task routes.

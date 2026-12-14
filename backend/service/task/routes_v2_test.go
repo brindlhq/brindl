@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/whitallee/animal-family-backend/types"
+	"github.com/brindlhq/brindl/backend/types"
 )
 
 // A task belongs to exactly one subject: "taskSubject" holds two nullable

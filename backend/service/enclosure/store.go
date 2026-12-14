@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/brindlhq/brindl/backend/types"
+	"github.com/brindlhq/brindl/backend/utils"
 	"github.com/lib/pq"
-	"github.com/whitallee/animal-family-backend/types"
-	"github.com/whitallee/animal-family-backend/utils"
 )
 
 // ErrAnimalNotOwned is returned by CreateEnclosureWithAnimals when animalIds

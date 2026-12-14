@@ -4,8 +4,8 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/whitallee/animal-family-backend/types"
-	"github.com/whitallee/animal-family-backend/utils"
+	"github.com/brindlhq/brindl/backend/types"
+	"github.com/brindlhq/brindl/backend/utils"
 )
 
 type Store struct {

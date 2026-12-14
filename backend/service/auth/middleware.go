@@ -6,7 +6,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/whitallee/animal-family-backend/utils"
+	"github.com/brindlhq/brindl/backend/utils"
 )
 
 // RequireAdmin rejects the request unless the authenticated caller is an admin.

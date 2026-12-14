@@ -28,13 +28,13 @@ LOCAL_DB_CONTAINER = animal-family-db
 LOCAL_DB_PASSWORD = postgres
 
 build:
-	@go build -o bin/animal-family-backend cmd/main.go
+	@go build -o bin/brindl-backend cmd/main.go
 
 test:
 	@ENVIRONMENT=test go test -v ./...
 
 run: build
-	@$(WITH_ENV) ./bin/animal-family-backend
+	@$(WITH_ENV) ./bin/brindl-backend
 
 migration:
 	@migrate create -ext sql -dir cmd/migrate/migrations $(filter-out $@,$(MAKECMDGOALS))

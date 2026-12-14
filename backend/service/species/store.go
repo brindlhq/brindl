@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/whitallee/animal-family-backend/types"
+	"github.com/brindlhq/brindl/backend/types"
 )
 
 type Store struct {

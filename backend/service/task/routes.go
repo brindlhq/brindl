@@ -5,12 +5,12 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/brindlhq/brindl/backend/service/auth"
+	"github.com/brindlhq/brindl/backend/service/notification"
+	"github.com/brindlhq/brindl/backend/types"
+	"github.com/brindlhq/brindl/backend/utils"
 	"github.com/go-playground/validator/v10"
 	"github.com/gorilla/mux"
-	"github.com/whitallee/animal-family-backend/service/auth"
-	"github.com/whitallee/animal-family-backend/service/notification"
-	"github.com/whitallee/animal-family-backend/types"
-	"github.com/whitallee/animal-family-backend/utils"
 )
 
 type Handler struct {

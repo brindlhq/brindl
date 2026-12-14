@@ -78,8 +78,8 @@ make run
 Or manually, with the variables already in your environment:
 
 ```bash
-go build -o bin/animal-family-backend cmd/main.go
-ENVIRONMENT=development doppler run -- ./bin/animal-family-backend
+go build -o bin/brindl-backend cmd/main.go
+ENVIRONMENT=development doppler run -- ./bin/brindl-backend
 ```
 
 The API server will start on `http://localhost:8080`.

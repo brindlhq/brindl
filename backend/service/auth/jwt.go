@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/brindlhq/brindl/backend/config"
+	"github.com/brindlhq/brindl/backend/types"
+	"github.com/brindlhq/brindl/backend/utils"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/whitallee/animal-family-backend/config"
-	"github.com/whitallee/animal-family-backend/types"
-	"github.com/whitallee/animal-family-backend/utils"
 )
 
 type contextKey string

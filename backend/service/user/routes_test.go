@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/brindlhq/brindl/backend/types"
 	"github.com/gorilla/mux"
-	"github.com/whitallee/animal-family-backend/types"
 )
 
 func TestUserServiceHandlers(t *testing.T) {

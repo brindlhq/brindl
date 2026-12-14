@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/brindlhq/brindl/backend/types"
 	"github.com/go-playground/validator/v10"
-	"github.com/whitallee/animal-family-backend/types"
 )
 
 var Validate = validator.New()
