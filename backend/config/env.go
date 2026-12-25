@@ -85,7 +85,7 @@ func initConfig() Config {
 
 		VAPIDPublicKey:  getEnv("VAPID_PUBLIC_KEY", ""),
 		VAPIDPrivateKey: getEnv("VAPID_PRIVATE_KEY", ""),
-		VAPIDSubject:    getEnv("VAPID_SUBJECT", "mailto:noreply@animalfamily.app"),
+		VAPIDSubject:    getEnv("VAPID_SUBJECT", "https://whitcodes.dev"),
 
 		OpenAIAPIKey:   getEnv("OPENAI_API_KEY", ""),
 		S3AssetsBucket: getEnv("S3_ASSETS_BUCKET", "brindl-assets"),
