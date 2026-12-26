@@ -184,7 +184,7 @@ func (h *Handler) handleSendTestNotification(w http.ResponseWriter, r *http.Requ
 
 	testNotification := &types.TaskResetNotification{
 		TaskName:    "Test Notification",
-		TaskDesc:    "This is a test notification from your Animal Family app",
+		TaskDesc:    "This is a test notification from your Brindl app",
 		UserID:      userID,
 		SubjectName: "Test",
 		SubjectType: "test",

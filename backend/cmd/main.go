@@ -9,7 +9,7 @@ import (
 	"github.com/brindlhq/brindl/backend/db"
 )
 
-//	@title			Animal Family API
+//	@title			Brindl API
 //	@version		2.0
 //	@description	REST API for managing animals, enclosures and care tasks.
 //	@description

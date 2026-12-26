@@ -89,7 +89,7 @@ export default function WelcomePage() {
 
             {/* Footer */}
             <p className="text-center text-xs text-stone-600 mt-10">
-                Brindl — Animal Family &copy; {new Date().getFullYear()}
+                Brindl &copy; {new Date().getFullYear()}
             </p>
         </div>
         </div>
