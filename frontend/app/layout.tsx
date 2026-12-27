@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brindl - Animal Family",
+  title: "Brindl",
   description: "Brindl helps you manage your countless pets' needs.",
   manifest: "/manifest.json",
   appleWebApp: {
@@ -51,7 +51,7 @@ export default function RootLayout({
           </main>
           {/* <footer className="text-center text-xs text-stone-500">
             <p>
-              &copy; {new Date().getFullYear()} Brindl - Animal Family. All rights reserved.
+              &copy; {new Date().getFullYear()} Brindl. All rights reserved.
             </p>
           </footer> */}
           <Toaster />
